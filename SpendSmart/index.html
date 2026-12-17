@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d4a45">
+<title>SpendSmart</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>SpendSmart</b><button id="theme" class="ghost">Change theme</button></header>
+<nav>
+  <a href="#home">Home</a><a href="#activity">Activity</a>
+  <button id="add" aria-label="Add transaction">+</button>
+  <a href="#plan">Plan</a><a href="#tools">Tools</a>
+</nav>
+<main id="view"></main>
+<dialog id="sheet">
+  <form id="tx" method="dialog">
+    <h2 id="sheet-title">Add transaction</h2>
+    <div class="row"><label><input type="radio" name="type" value="expense" checked> Expense</label><label><input type="radio" name="type" value="income"> Income</label></div>
+    <label>Amount (₹)<input name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+    <label>Title<input name="title" maxlength="50" required></label>
+    <div class="row"><label>Category<select name="category"></select></label><label>Date<input name="date" type="date" required></label></div>
+    <label>Note<input name="note" maxlength="120"></label>
+    <div class="row"><button value="cancel" formnovalidate class="ghost">Cancel</button><button value="save">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
